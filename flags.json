@@ -1,5 +1,8 @@
 {
   "new_checkout_enabled": false,
   "rollout_percentage": 100,
-  "simulate_bug": false
+  "simulate_bug": false,
+  "free_shipping_banner_enabled": false,
+  "vip_coupon_users": [],
+  "express_pay_rollout_percentage": 0
 }
