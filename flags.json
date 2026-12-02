@@ -1,0 +1,5 @@
+{
+  "new_checkout_enabled": false,
+  "rollout_percentage": 100,
+  "simulate_bug": false
+}
