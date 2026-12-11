@@ -71,3 +71,13 @@ python app.py
 * **按 `F5` 畫面沒變**：確認 `flags.json` 已按 `Ctrl + S` 存檔（檔名旁沒有未存檔圓點）。
 * **畫面出現黃色 JSON 錯誤提示**：檢查 `flags.json` 是否漏掉逗號或引號；程式已自動退回安全預設值，不會當機。
 * **現場環境完全異常**：直接切換播放事先錄製好的備用影片。
+
+## 五、自動化測試驗證（依賴注入）
+
+確認已啟動虛擬環境（`.venv`）後，在專案目錄執行以下指令：
+
+```powershell
+python -m unittest test_flags.py -v
+```
+
+此測試透過依賴注入（Dependency Injection）傳入模擬的 `flags` 字典（不讀寫實體 `flags.json`），一次驗證 6 項測試：大樣本（N=50,000）統計分布 Z 檢定、模擬誤寫邊界的 Statistical Bug 偵測、32 種開關組合錯誤自動定位，以及 Flask HTTP 路由權限阻擋。
